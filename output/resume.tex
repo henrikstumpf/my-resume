@@ -1,0 +1,77 @@
+\documentclass[singlesided,paper=a4,fontsize=9.2pt]{my-resume}
+
+\begin{document}
+
+%---------------------------------------------------
+% Header
+%---------------------------------------------------
+\noindent
+\tikz[remember picture,overlay] {
+    \node[rectangle, 
+          fill=headerbar-color, 
+          anchor=north, 
+          minimum width=\paperwidth, 
+          minimum height=\headerheight]
+          (header) at (current page.north) {};
+}
+
+% Header Content
+\noindent
+\begin{minipage}[t][\headerheight][c]{\textwidth}
+    \centering
+    \Huge \textbf{Henrik Stumpf} \par
+    \Large {M.Sc. Electrical Engineering and Information Technology}
+\end{minipage}
+
+%---------------------------------------------------
+% Contact Information
+%---------------------------------------------------
+\tikz[remember picture,overlay] {
+    \node[rectangle,
+          fill=highlightbar-color,
+          anchor=north,
+          minimum width=\paperwidth, 
+          minimum height=1cm]
+          (highlightbar) at (header.south) {};
+}
+
+\vspace{-0.5cm} % Adjust spacing to align text with the bar
+
+% Contact information with icons and hidden labels for ATS
+\begin{center}
+    \begin{minipage}{\textwidth}
+        \centering
+        \hfil
+        \email{henrik.stumpf@gmx.de}{mailto:henrik.stumpf@gmx.de}
+        \hfil
+        \phone{+1 (302) 390 1513}{tel:+13023901513}
+        \hfil
+        \address{554 Santa Maria Ter}{https://maps.app.goo.gl/aV5QoSeGG8YBZx3DA}
+        \hfil
+        \linkedin{henrik-stumpf}{https://de.linkedin.com/in/henrik-stumpf}
+        \hfil
+    \end{minipage}
+\end{center}
+
+%---------------------------------------------------
+% Main Content: Sidebar and Main Bar
+%---------------------------------------------------
+\noindent
+% Skills
+\begin{minipage}[t]{0.3\textwidth} % Sidebar width: 30%
+    \sectionwithicon{\faTools}{Relevant Skills}
+        \levelskill{0}{0}{PCB Design}
+        \levelskill{2}{2}{Digital Signal Processing}
+        \levelskill{2}{2}{Machine Learning}
+    \sectionwithicon{\faLanguage}{Languages}
+        \levelskill{4}{4}{German}
+        \levelskill{3}{3}{English}
+\end{minipage}
+\hfill
+% CV Events
+\begin{minipage}[t]{0.65\textwidth} % Main bar width: 65%
+    \sectionwithicon{\faBriefcase}{Work Experience}
+    \sectionwithicon{\faGraduationCap}{Education}
+\end{minipage}
+
+\end{document}

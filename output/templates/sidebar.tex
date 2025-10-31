@@ -1,0 +1,84 @@
+\documentclass[singlesided,paper=a4,fontsize=9.2pt]{my-resume}
+
+\begin{document}
+
+%---------------------------------------------------
+% Header
+%---------------------------------------------------
+\noindent
+\tikz[remember picture,overlay] {
+    \node[rectangle, 
+          fill=headerbar-color, 
+          anchor=north, 
+          minimum width=\paperwidth, 
+          minimum height=\headerheight]
+          (header) at (current page.north) {};
+}
+
+% Header Content
+\noindent
+\begin{minipage}[t][\headerheight][c]{\textwidth}
+    \centering
+    \Huge \textbf{ {{{~personal.name~}}} } \par
+    \Large { {{{~personal.title~}}} }
+\end{minipage}
+
+%---------------------------------------------------
+% Contact Information
+%---------------------------------------------------
+\tikz[remember picture,overlay] {
+    \node[rectangle,
+          fill=highlightbar-color,
+          anchor=north,
+          minimum width=\paperwidth, 
+          minimum height=1cm]
+          (highlightbar) at (header.south) {};
+}
+
+\vspace{-0.5cm} % Adjust spacing to align text with the bar
+
+% Contact information with icons and hidden labels for ATS
+\begin{center}
+    \begin{minipage}{\textwidth}
+        \centering
+        \hfil
+        \email{ {{{~contact.email.text~}}} }{ {{{~contact.email.url~}}} }
+        \hfil
+        \phone{ {{{~contact.phone.text~}}} }{ {{{~contact.phone.url~}}} }
+        \hfil
+        \address{ {{{~contact.address.text~}}} }{ {{{~contact.address.url~}}} }
+        \hfil
+        \linkedin{ {{{~contact.linkedin.text~}}} }{ {{{~contact.linkedin.url~}}} }
+        \hfil
+    \end{minipage}
+\end{center}
+
+%---------------------------------------------------
+% Main Content: Sidebar and Main Bar
+%---------------------------------------------------
+\noindent
+% Skills
+\begin{minipage}[t]{0.3\textwidth} % Sidebar width: 30%
+    \sectionwithicon{\faTools}{Relevant Skills}
+        {{#each skills.technical}}
+        \levelskill{ {{{~level~}}} }{ {{{~level~}}} }{ {{{~name~}}} }
+        {{/each}}
+    \sectionwithicon{\faLanguage}{Languages}
+        {{#each skills.languages}}
+        \levelskill{ {{{~level~}}} }{ {{{~level~}}} }{ {{{~name~}}} }
+        {{/each}}
+\end{minipage}
+\hfill
+% CV Events
+\begin{minipage}[t]{0.65\textwidth} % Main bar width: 65%
+    \sectionwithicon{\faBriefcase}{Work Experience}
+        {{#each events.work_experience}}
+        \cvevent{ {{{~period~}}} }{ {{{~position~}}} }{ {{{~company~}}} }{ {{{~location~}}} }{ {{{~description~}}} }
+        {{/each}}
+    \sectionwithicon{\faGraduationCap}{Education}
+        {{#each events.education}}
+        \cvevent{ {{{~period~}}} }{ {{{~degree~}}} }{ {{{~institution~}}} }{ {{{~location~}}} }{ {{{~description~}}} }
+        {{/each}}
+\end{minipage}
+
+\end{document}

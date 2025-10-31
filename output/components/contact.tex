@@ -1,0 +1,116 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% contact.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Base info field formatting
+\newcommand{\infofield}[2]{%
+    \mbox{%
+        \makebox[5mm]{%
+            \textcolor{info-icon-color}{\normalsize #1}%
+        }%
+        \hspace{0.1em}%
+        \textcolor{info-font-color}{#2}%
+    }%
+    \vspace{0em}%
+}%
+
+% Social media and contact information commands
+\newcommand{\birthday}[1]{%
+    \infofield{\faBirthdayCake}{#1}%
+}%
+
+\newcommand{\email}[2]{%
+    \infofield{\faEnvelope[regular]}{\href{mailto:#2}{#1}}%
+}%
+
+\newcommand{\address}[2]{%
+    \infofield{\faMapMarker*}{\href{#2}{#1}}%
+}%
+
+\newcommand{\location}[2]{%
+    \infofield{\faMapMarker}{\href{mailto:#2}{#1}}%
+}%
+
+\newcommand{\phone}[2]{%
+    \infofield{\faMobile*}{\href{mailto:#2}{#1}}%
+}%
+
+\newcommand{\homepage}[2]{%
+    \infofield{\faHome}{\href{#2}{#1}}%
+}%
+
+\newcommand{\linkedin}[2]{%
+    \infofield{\faLinkedin}{\href{#2}{#1}}%
+}%
+
+\newcommand{\github}[2]{%
+    \infofield{\faGithub}{\href{#2}{#1}}%
+}%
+
+% Academic profile commands
+\newcommand{\orcid}[2]{%
+    \infofield{\aiOrcid}{\href{#2}{#1}}%
+}%
+
+\newcommand{\ads}[2]{%
+    \infofield{\aiADS}{\href{#2}{#1}}%
+}%
+
+% Contact section formatting for sidebar
+\newcommand{\contactsection}[1]{%
+    \begin{center}%
+        #1%
+    \end{center}%
+}%
+
+% Contact entry with custom icon
+\newcommand{\contactentry}[3][]{%
+    \ifstrempty{#1}{%
+        % No icon specified
+        \mbox{\makebox[5mm]{}\hspace{0.1em}#2: #3}%
+    }{%
+        % Icon specified
+        \mbox{\makebox[5mm]{\textcolor{info-icon-color}{#1}}\hspace{0.1em}#2: #3}%
+    }%
+    \vspace{0.2em}%
+}%
+
+% Initialize default contact placeholders
+\def\@email{}
+\def\@phone{}
+\def\@address{}
+\def\@homepage{}
+\def\@github{}
+\def\@linkedin{}
+\def\@orcid{}
+\def\@birthday{}
+
+% Creates the highlight bar with contact information
+\newcommand{\highlightbar}{%
+    \tikz[remember picture,overlay] {%
+        \node[rectangle, 
+              draw=highlightbar-color, 
+              fill=highlightbar-color, 
+              anchor=north, 
+              minimum width=\paperwidth, 
+              minimum height=0.25cm](highlightbar) at (header.south){%
+            \begin{minipage}[c][0.02\textheight][t]{\dimexpr \linewidth+\marginleft+\marginright}%
+                \vspace{-5pt}%
+                \begin{center}%
+                    \parbox[b]{\linewidth}{%
+                        \begin{center}%
+                            \email{\@email}%
+                            \hfil%
+                            \phone{\@phone}%
+                            \hfil%
+                            \address{\@address}%
+                            \hfil%
+                            \linkedin{\@linkedin}%
+                            \hfil%
+                        \end{center}%
+                    }%
+                \end{center}%
+            \end{minipage}%
+        };%
+    }%
+}%

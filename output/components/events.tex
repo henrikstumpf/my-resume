@@ -1,0 +1,132 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% events.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Event bullet point and arrow styles
+\newcommand{\bulletpoint}[1]{%
+    \begin{tikzpicture}[scale=0.07]%
+        \draw[white] (0,0) rectangle (2,2.5);%
+        \filldraw[fill=white!100,draw=#1!100!black] (1,1.25) circle (0.8);%
+    \end{tikzpicture}%
+}%
+
+\newcommand{\larrow}[2]{%
+    \begin{tikzpicture}[scale=#2]%
+        \draw[black!0] (0,0) rectangle (0.4,1);%
+        \filldraw[fill=#1!100,draw=#1!100!black] (0.1,0.1) -- (0.3,0.1) -- (0.4,0.3) -- (0.3,0.5) -- (0.1,0.5) -- (0.2,0.3) -- cycle;%
+    \end{tikzpicture}%
+}%
+
+\newcommand{\rarrow}[2]{%
+    \begin{tikzpicture}[scale=#2]%
+        \draw[black!0] (0,0) rectangle (0.4,1);%
+        \filldraw[fill=#1!100,draw=#1!100!black] (0.1,0.3) -- (0.2,0.1) -- (0.4,0.1) -- (0.3,0.3) -- (0.4,0.5) -- (0.2,0.5) -- cycle;%
+    \end{tikzpicture}%
+}%
+
+% CV event item (bullet point with description)
+\newcommand{\cveventitem}[1]{%
+    \bulletpoint{accent-color} #1\\[3pt]%
+}%
+
+% Main CV event entry
+\newcommand{\cvevent}[5]{%
+    \adjustbox{valign=t}{%
+        \begin{minipage}{0.9\textwidth}%
+            % Institution and location
+            \small {\textcolor{background-color}{#3}}%
+            \hfill {\footnotesize\faMapMarker* ~ \textcolor{background-color}{#4}}%
+            \newline%
+            % Position and date
+            {\normalsize \bfseries #2}%
+            \hfill {\footnotesize\faCalendar[regular] ~ \textcolor{background-color}{#1}}%
+        \end{minipage}%
+    }%
+    \vspace{1pt}%
+    \textcolor{light-accent-color}{\hrule}%
+    \vspace{6pt}%
+    \begin{tabular*}{1\textwidth}{l}%
+        \forcsvlist{\cveventitem}{#5}%
+    \end{tabular*}%
+    \vspace{6pt}%
+}%
+
+% CV event without bullet points
+\newcommand{\cveventplain}[4]{%
+    \adjustbox{valign=t}{%
+        \begin{minipage}{0.9\textwidth}%
+            % Institution and location
+            \small {\textcolor{background-color}{#2}}%
+            \hfill {\footnotesize\faMapMarker* ~ \textcolor{background-color}{#3}}%
+            \newline%
+            % Position and date
+            {\normalsize \bfseries #1}%
+            \hfill {\footnotesize\faCalendar[regular] ~ \textcolor{background-color}{#4}}%
+        \end{minipage}%
+    }%
+    \vspace{6pt}%
+}%
+
+% CV event metadata (for additional information)
+\newcommand{\cveventmeta}[2]{%
+    \mbox{\mystrut \hspace{87pt}\textit{#1}}\\%
+    #2%
+}%
+
+% CV section (for grouping related events)
+\newcommand{\cvsection}[1]{%
+    \fcolorbox{white}{white}{%
+        \begin{minipage}[t]{\linewidth}%
+            \hspace{3pt}%
+            \parbox[c]{0.9\linewidth}{%
+                \small #1%
+            }%
+        \end{minipage}%
+    }\\[-4pt]%
+}%
+
+% CV timeline event
+\newcommand{\cvtimeline}[4]{%
+    \begin{minipage}[t]{0.15\textwidth}%
+        \textcolor{accent-color}{\textbf{#1}}%
+    \end{minipage}%
+    \begin{minipage}[t]{0.02\textwidth}%
+        \textcolor{accent-color}{\faCircle}%
+    \end{minipage}%
+    \begin{minipage}[t]{0.83\textwidth}%
+        \textbf{#2}%
+        \hfill%
+        \textcolor{emphasis}{\small #3}\\%
+        \textcolor{graytext}{#4}%
+    \end{minipage}%
+    \vspace{0.5em}%
+}%
+
+% CV highlight event (for important achievements)
+\newcommand{\cvhighlight}[3]{%
+    \begin{minipage}[t]{\textwidth}%
+        \textcolor{accent-color}{\large\textbf{#1}}%
+        \hfill%
+        \textcolor{emphasis}{\small #2}\\%
+        \textcolor{graytext}{#3}%
+    \end{minipage}%
+    \vspace{0.5em}%
+}%
+
+% CV project entry
+\newcommand{\cvproject}[4]{%
+    \begin{minipage}[t]{\textwidth}%
+        \textbf{#1} \textcolor{emphasis}{\small #2}%
+        \hfill%
+        \textcolor{accent-color}{#3}\\%
+        \textcolor{graytext}{#4}%
+    \end{minipage}%
+    \vspace{0.5em}%
+}%
+
+% Event group (for organizing multiple related events)
+\newcommand{\eventgroup}[2]{%
+    \subsection{#1}%
+    #2%
+    \vspace{1em}%
+}%

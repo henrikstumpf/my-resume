@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Henrik Stumpf</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+
+    <h1>{{personal.name}}</h1>
+    <h2>{{personal.title}}</h2>
+    <p class="contact">
+        <a href="{{contact.email.url}}">{{contact.email.text}}</a> |
+        <a href="{{contact.phone.url}}">{{contact.phone.text}}</a> |
+        <a href="{{contact.address.url}}">{{contact.address.text}}</a> |
+        <a href="{{contact.linkedin.url}}">{{contact.linkedin.text}}</a>
+    </p>
+
+    <div class="section">
+        <h2>Work Experience</h2>
+        {{#each events.work_experience}}
+        <div class="job">
+            <span class="job-title">{{position}}</span>,
+            <span class="company">{{company}}</span>,
+            <span class="period">{{period}}</span>,
+            <span class="location">{{location}}</span>
+            <br>
+            {{description}}
+        </div>
+        {{/each}}
+    </div>
+
+    <div class="section">
+        <h2>Education</h2>
+        {{#each events.education}}
+        <div class="education-entry">
+            <span class="degree">{{degree}}</span>,
+            <span class="institution">{{institution}}</span>,
+            <span class="period">{{period}}</span>,
+            <span class="location">{{location}}</span>
+            <br>
+            {{description}}
+        </div>
+        {{/each}}
+    </div>
+
+    <div class="section">
+        <h2>Skills</h2>
+        {{#each skills.technical}}
+        <div class="skill">
+            {{name}} ({{level}}/5)
+        </div>
+        {{/each}}
+    </div>
+
+    <div class="section">
+        <h2>Languages</h2>
+        {{#each skills.language}}
+        <div class="language">
+            {{name}} ({{level}}/5)
+        </div>
+        {{/each}}
+    </div>
+
+</body>
+</html>

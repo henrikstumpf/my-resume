@@ -1,0 +1,208 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% utilities.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Length definitions for spacing control
+\newlength{\@itemspacing}
+\setlength{\@itemspacing}{0.5em}
+
+\newlength{\@sectionspacing}
+\setlength{\@sectionspacing}{1.5em}
+
+\newlength{\@subsectionspacing}
+\setlength{\@subsectionspacing}{1em}
+
+% Text style utilities
+\newcommand{\emphtext}[1]{%
+    \textcolor{emphasis-color}{\textbf{#1}}%
+}%
+
+\newcommand{\lightext}[1]{%
+    \textcolor{graytext}{#1}%
+}%
+
+\newcommand{\accenttext}[1]{%
+    \textcolor{accent-color}{#1}%
+}%
+
+% Spacing utilities
+\newcommand{\addspace}[1]{%
+    \vspace{#1}%
+}%
+
+\newcommand{\sectionbreak}{%
+    \addspace{\@sectionspacing}%
+}%
+
+\newcommand{\subsectionbreak}{%
+    \addspace{\@subsectionspacing}%
+}%
+
+\newcommand{\itembreak}{%
+    \addspace{\@itemspacing}%
+}%
+
+% List environment utilities
+\newenvironment{tightitemize}{%
+    \begin{itemize}%
+        \setlength{\itemsep}{0pt}%
+        \setlength{\parskip}{0pt}%
+        \setlength{\parsep}{0pt}%
+}{%
+    \end{itemize}%
+}%
+
+\newenvironment{tightenumerate}{%
+    \begin{enumerate}%
+        \setlength{\itemsep}{0pt}%
+        \setlength{\parskip}{0pt}%
+        \setlength{\parsep}{0pt}%
+}{%
+    \end{enumerate}%
+}%
+
+% Box drawing utilities
+\newcommand{\roundedbox}[2]{%
+    \tikz[baseline]\node[%
+        anchor=base,
+        draw=image-frame-color!90,
+        rounded corners,
+        inner xsep=1ex,
+        inner ysep=0.75ex%
+    ]{#1};%
+    \hspace{#2}%
+}%
+
+\newcommand{\filledbox}[2][accent-color]{%
+    \tikz[baseline]\node[%
+        anchor=base,
+        fill=#1!10,
+        draw=#1!90,
+        rounded corners,
+        inner xsep=1ex,
+        inner ysep=0.75ex%
+    ]{#2};%
+}%
+
+% Utility for truncating text
+\newcommand{\truncate}[2]{%
+    \ifstrempty{#2}{%
+        #1%
+    }{%
+        \ifthenelse{\lengthtest{\widthof{#1} > #2}}{%
+            \truncateword{#1}{#2}...%
+        }{%
+            #1%
+        }%
+    }%
+}%
+
+% Date formatting utilities
+\newcommand{\formatdate}[3]{%
+    \ifstrempty{#3}{%
+        \ifstrempty{#2}{%
+            #1%
+        }{%
+            #1/#2%
+        }%
+    }{%
+        #1/#2/#3%
+    }%
+}%
+
+% Link formatting
+\newcommand{\simplelink}[2]{%
+    \href{#1}{\textcolor{accent-color}{\underline{#2}}}%
+}%
+
+\newcommand{\iconlink}[3]{%
+    \href{#1}{%
+        \mbox{%
+            \makebox[5mm]{#2}%
+            \textcolor{accent-color}{\underline{#3}}%
+        }%
+    }%
+}%
+
+% Error checking utilities
+\newcommand{\@checkifdefined}[1]{%
+    \@ifundefined{#1}{%
+        \ClassError{my-resume}{#1 undefined}\@ehc%
+    }{}%
+}%
+
+% Paragraph style utilities
+\newcommand{\setparagraphstyle}{%
+    \setlength{\parskip}{0.5em}%
+    \setlength{\parindent}{0pt}%
+}%
+
+% Language-specific utilities
+\newcommand{\CPP}{%
+    {C\nolinebreak[4]\hspace{-.05em}\raisebox{.4ex}{\tiny\bf ++}}%
+}%
+
+% Debug utilities
+\newcommand{\showframe}{%
+    \fbox{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule}%
+        \color{red}%
+        \hrule height 0.1pt%
+        \vspace{0.5em}%
+        \the\linewidth%
+        \vspace{0.5em}%
+        \hrule height 0.1pt%
+    \end{minipage}}%
+}%
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Sidebar and Mainbar components
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Sidebar component
+\newcommand{\sidebar}[1]{%
+    \def\@sidebar{%
+        \adjustbox{valign=t}{%
+            \begin{minipage}[t]{\dimexpr 0.3\textwidth}%
+                \vspace{1.5em}%
+                #1%        
+            \end{minipage}%
+        }%
+    }%
+}%
+
+% Mainbar component
+\newcommand{\mainbar}[1]{%
+    \def\@mainbar{%
+        \adjustbox{valign=t}{%
+            \begin{minipage}[t]{\dimexpr 0.67\textwidth}%
+                #1%
+            \end{minipage}%
+        }%
+    }%
+}%
+
+% Make body with sidebar and mainbar
+\newcommand{\makebody}{%
+    \vspace{1em}%
+    \@sidebar%
+    \hfill%
+    \@mainbar%
+}%
+
+% Sidebar section component
+\newcommand{\sidebarsection}[3]{%
+    \hspace{1.5em}%
+    \ifstrequal{#2}{}{}{\begin{tikzpicture}%
+        \node[anchor=south west] at (0,0) {%
+            \ifstrequal{#1}{}{}{\large \makebox[5mm][c]{\textcolor{black}{#1}}\hspace{0.5em}}%
+            {\large\bfseries\textcolor{sidebar-font-color}{\MakeUppercase{#2}}}\\[-1ex]%
+        };%
+        \node[anchor=north west] at (0,0) {%
+            {\color{header-rule-color}\rule{0.3\linewidth}{1.0pt}\par}\smallskip%
+        };%
+    \end{tikzpicture}}%
+    \begin{center}%
+        #3%
+    \end{center}%
+    \vspace{1.5em}%
+}%

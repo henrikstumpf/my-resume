@@ -1,0 +1,47 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% header.tex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Creates the main header with name, tagline, and optional photo
+\newcommand{\makeheader}{%
+    \tikz[remember picture,overlay] {%
+        % Background rectangle
+        \node[rectangle, 
+              draw=, 
+              fill=headerbar-color, 
+              anchor=north, 
+              minimum width=\paperwidth, 
+              minimum height=\headerheight](header) at (current page.north){};%
+        
+        % Name and tagline
+        \node[draw=none, align=left](name) at (header) {%
+            \Huge \color{headerfont-color} \textbf{\@name}%
+        };%
+        
+        \node[draw=none, 
+              align=left, 
+              below](description) at (name.south) {%
+            \color{headerfont-color} \@tagline%
+        };%
+    }%
+    \vspace{-0.7cm}%
+}%
+
+% Creates an empty header space
+\newcommand{\emptyheader}{%
+    \vspace*{\dimexpr \headerheight+0.5em}%
+}%
+
+% Optional photo in header (currently commented out but preserved for future use)
+%\newcommand{\photoheader}[2]{%
+%    \node[circle, 
+%          draw=image-frame-color, 
+%          line width=1mm, 
+%          minimum size=#2, 
+%          path picture={%
+%              \node at (photo.center){%
+%                  {\includegraphics[width=#2]{#1}}%
+%              };%
+%          }%
+%    ](photo) at (header.east){};%
+%}%

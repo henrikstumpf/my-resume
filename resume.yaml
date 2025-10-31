@@ -1,0 +1,144 @@
+version: 1
+
+personal:
+  name: Henrik Stumpf
+  title:
+    en: M.Sc. Electrical Engineering and Information Technology
+    de: M.Sc. Elektrotechnik und Informationstechnik
+  summary:
+    en: >
+      Electrical engineering graduate with focus on signal processing and machine learning.
+      Experience in embedded systems development and wireless sensing applications.
+    de: >
+      Elektrotechnik-Absolvent mit Schwerpunkt auf Signalverarbeitung und maschinellem Lernen.
+      Erfahrung in Embedded-Systems-Entwicklung und Wireless-Sensing-Anwendungen.
+  
+contact:
+  email:
+    text:
+      en: henrik.stumpf@gmx.de
+      de: henrik.stumpf@gmx.de
+    url: mailto:henrik.stumpf@gmx.de
+  phone:
+    text:
+      en: +1 (302) 390 1513
+      de: +1 (302) 390 1513
+    url: tel:+13023901513
+  address:
+    text:
+      en: 554 Santa Maria Ter #4, 94085 Sunnyvale, US
+      de: 554 Santa Maria Ter #4, 94085 Sunnyvale, USA
+    url: https://maps.app.goo.gl/aV5QoSeGG8YBZx3DA
+  linkedin:
+    text:
+      en: henrik-stumpf
+      de: henrik-stumpf
+    url: https://de.linkedin.com/in/henrik-stumpf
+
+skills:
+  technical:
+    - id: pcb_design
+      level: 0
+      name:
+        en: PCB Design
+        de: PCB-Design
+    - id: digital_signal_processing
+      level: 2
+      name:
+        en: Digital Signal Processing
+        de: Digitale Signalverarbeitung
+    - id: machine_learning
+      level: 2
+      name:
+        en: Machine Learning
+        de: Maschinelles Lernen
+
+  languages:
+    - id: german
+      level: 4
+      name:
+        en: German
+        de: Deutsch
+    - id: english
+      level: 3
+      name:
+        en: English
+        de: Englisch
+
+experience:
+  - id: bosch_intern_2024
+    period:
+      start: 2024-11-01
+      end: 2024-12-01
+    position:
+      en: Wireless Sensing AI Intern
+      de: Praktikant Wireless Sensing AI
+    institution:
+      name:
+        de: Robert Bosch LLC
+        en: Robert Bosch LLC
+      department:
+        de: Forschung und Entwicklung
+        en: Research and Development
+    location:
+      name:
+        en: Sunnyvale
+        de: Sunnyvale
+      country: US
+    details:
+      - id: development_of_wireless_sensing_applications_using_multistatic_uwb_radar
+        text:
+          en: Development of wireless sensing applications using multi-static ultra-wide band (UWB) radar
+          de: Entwicklung von Wireless-Sensing-Anwendungen mittels multistatischem Ultra-Wideband (UWB) Radar
+
+education:
+  - id: kit_master
+    period:
+      start: 2024-04-01
+      end: 2024-10-01
+    position:
+      en: Master's Thesis
+      de: Masterarbeit
+    institution:
+      name:
+        de: Robert Bosch GmbH
+        en: Robert Bosch LLC
+    location:
+      name:
+        de: Renningen
+        en: Renningen
+      country: DE
+    details:
+      - id: information_and_automation
+        text:
+          de: Information und Automation
+          en: Information und Automation
+      - id: grade
+        text:
+          de: Abschlussnote 1,1
+          en: Grade 1.1
+  - id: kit_bachelor
+    period:
+      start: 2018-10-01
+      end: 2022-09-30
+    position:
+      en: Bachelor's Thesis
+      de: Bachelorarbeit
+    institution:
+      name:
+        de: Karlsruher Institut fuer Technologie (KIT)
+        en: Karlsruhe Institute for Technology (KIT)
+    location:
+      name:
+        de: Karlsruhe
+        en: Karlsruhe
+      country: DE
+    details:
+      - id: thesis
+        text:
+          de: Konzeption, Entwicklung und Evaluierung Komfortfunktion sprachgesteuerter Kofferraum
+          en: Conception, Development and Evaluation of Voice-Controlled Trunk Comfort Function
+      - id: grade
+        text:
+          de: Abschlussnote 1,5
+          en: Grade 1.5
